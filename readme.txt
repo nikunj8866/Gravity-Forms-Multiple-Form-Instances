@@ -3,7 +3,7 @@ Contributors: nikunj8866
 Donate link: https://paytm.business/link/15669/LL_14630339
 Tags: gravity, form, multiple, gravity forms
 Requires at least: 4.5
-Tested up to: 5.2.3
+Tested up to: 5.4.1
 Stable tag: 1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html

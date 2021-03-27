@@ -7,7 +7,7 @@
  * Version: 1.0
  * License: GPL2
  * Requires at least: 4.5
- * Tested up to: 5.2.3
+ * Tested up to: 5.7
  */
 
 /**
