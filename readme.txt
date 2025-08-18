@@ -1,18 +1,18 @@
-=== Gravity Forms: Multiple Form Instances Add On ===
+=== Multiple Form Instances Add-on for Gravity Forms ===
 Contributors: nikunj8866
 Donate link: https://paytm.business/link/15669/LL_14630339
 Tags: gravity, form, multiple, gravity forms
-Requires at least: 4.5
-Tested up to: 5.4.1
-Stable tag: 1.0
+Requires at least: 5.8
+Tested up to: 6.8
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Allows multiple instances of the same form to be run on a single page when using AJAX.
+Run multiple instances of the same form on one page (with AJAX) without conflicts. An unofficial add-on for Gravity Forms.
 
 == Description ==
 
-Gravity Forms: Multiple Form Instances is used in conjunction with the awesome Gravity Forms plugin.
+Multiple Form Instances Add-on for Gravity Forms is used in conjunction with the awesome Gravity Forms plugin.
 
 Usually, when you use multiple Gravity Forms with AJAX enabled on the same page, this causes issues with multiple form submission & error display, infinite loading and other issues.
 
@@ -20,11 +20,14 @@ This plugin addresses this issue, allowing multiple forms to be displayed on the
 
 == Installation ==
 
-1. Install Gravity Forms: Multiple Form Instances either via the WordPress.org plugin directory, or by uploading the files to your server.
+1. Install Multiple Form Instances Add-on for Gravity Forms either via the WordPress.org plugin directory, or by uploading the files to your server.
 1. Activate the plugin.
 1. That's it. You're ready to go!
 
 == Changelog ==
+
+= 1.1 =
+* Compliance: Changed plugin display name to "Multiple Form Instances Add-on for Gravity Forms" to remove trademark from the beginning.
 
 = 1.0 =
 Initial version.

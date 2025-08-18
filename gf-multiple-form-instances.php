@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name: Gravity Forms: Multiple Form Instances Add On
- * Description: Allows multiple instances of the same form to be run on a single page when using AJAX.
+ * Plugin Name: Multiple Form Instances Add-on for Gravity Forms
+ * Description: Run multiple instances of the same Gravity Forms form on a single page (with AJAX) without conflicts. Unofficial add-on.
  * Author: Nikunj
- * Author URI: #
- * Version: 1.0
+ * Author URI: https://github.com/nikunj8866/
+ * Version: 1.1
  * License: GPL2
- * Requires at least: 4.5
- * Tested up to: 5.7
+ * Requires at least: 5.8
+ * Tested up to: 6.8
  */
 
 /**
@@ -40,10 +40,10 @@ class Gravity_Forms_Multiple_Form_Instances {
      */ 
     public function gform_get_form_filter_multiple( $form_string, $form ) { 
         // if form has been submitted, use the submitted ID, otherwise generate a new unique ID 
-        if ( isset( $_POST['gform_random_id'] ) ) { 
-            $random_id = absint( $_POST['gform_random_id'] ); // Input var okay. 
+        if ( isset( $_POST['gform_random_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $random_id = absint( $_POST['gform_random_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
         } else { 
-            $random_id = mt_rand();     
+            $random_id = wp_rand();     
         } 
  
         // this is where we keep our unique ID 
