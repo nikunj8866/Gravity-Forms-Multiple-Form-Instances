@@ -4,12 +4,13 @@
  * Description: Run multiple instances of the same Gravity Forms form on a single page (with AJAX) without conflicts. Unofficial add-on.
  * Author: Nikunj
  * Author URI: https://github.com/nikunj8866/
- * Version: 1.1
+ * Version: 1.2
  * License: GPL2
  * Requires at least: 5.8
  * Tested up to: 6.8
  */
 
+require_once plugin_dir_path(__FILE__) . 'includes/class-gravity-forms-multiple-form-instances-ads.php';
 /**
  * The main plugin class.
  */

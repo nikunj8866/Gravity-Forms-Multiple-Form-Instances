@@ -1,0 +1,117 @@
+/**
+ * Promotion Notice Styles
+ * Multiple Form Instances Add-on for Gravity Forms
+ */
+
+.mfigf-promotion-notice {
+	position: relative;
+}
+
+.mfigf-promotion-notice .notice-content {
+	display: flex;
+	align-items: center;
+	padding: 10px 0;
+	gap: 10px;
+}
+
+.mfigf-promotion-notice .notice-icon {
+	margin-right: 15px;
+}
+
+.mfigf-promotion-notice .notice-icon .dashicons {
+	font-size: 40px;
+	color: #0073aa;
+}
+
+.mfigf-promotion-notice .notice-text {
+	flex-grow: 1;
+}
+
+.mfigf-promotion-notice .notice-text h3 {
+	margin: 0 0 5px 0;
+	color: #23282d;
+}
+
+.mfigf-promotion-notice .notice-text p {
+	margin: 0 0 5px 0;
+}
+
+.mfigf-promotion-notice .notice-text .features {
+	margin: 0;
+	font-size: 13px;
+	color: #666;
+}
+
+.mfigf-promotion-notice .notice-actions {
+	margin-left: 15px;
+}
+
+.mfigf-promotion-notice .notice-actions .button {
+	margin-right: 10px;
+	margin-bottom: 10px;
+}
+
+.mfigf-promotion-notice .notice-actions .button:last-child {
+	margin-right: 0;
+}
+
+/* Settings page promotion section */
+.mfigf-other-plugins-section {
+	margin-top: 20px;
+}
+
+.mfigf-plugin-item {
+	display: flex;
+	align-items: center;
+	padding: 10px;
+}
+
+.mfigf-plugin-item .plugin-icon {
+	margin-right: 15px;
+}
+
+.mfigf-plugin-item .plugin-icon .dashicons {
+	font-size: 30px;
+	color: #0073aa;
+}
+
+.mfigf-plugin-item .plugin-info {
+	flex-grow: 1;
+}
+
+.mfigf-plugin-item .plugin-info h4 {
+	margin: 0 0 5px 0;
+}
+
+.mfigf-plugin-item .plugin-info p {
+	margin: 0;
+	color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 782px) {
+	.mfigf-promotion-notice .notice-content {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.mfigf-promotion-notice .notice-icon {
+		margin-right: 0;
+		margin-bottom: 10px;
+	}
+
+	.mfigf-promotion-notice .notice-actions {
+		margin-left: 0;
+		margin-top: 10px;
+	}
+
+	.mfigf-plugin-item {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.mfigf-plugin-item .plugin-icon {
+		margin-right: 0;
+		margin-bottom: 10px;
+	}
+}

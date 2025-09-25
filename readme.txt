@@ -4,7 +4,7 @@ Donate link: https://paytm.business/link/15669/LL_14630339
 Tags: gravity, form, multiple, gravity forms
 Requires at least: 5.8
 Tested up to: 6.8
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,12 @@ This plugin addresses this issue, allowing multiple forms to be displayed on the
 
 == Changelog ==
 
+= 1.2 =
+* TWEAK: Added Broken Image Fallback plugin promotion notice.
+
 = 1.1 =
+* TWEAK: Performed a full code review to meet WordPress.org coding standards.
+* TWEAK: Updated plugin description and readme for clarity and compliance with WordPress.org guidelines.
 * Compliance: Changed plugin display name to "Multiple Form Instances Add-on for Gravity Forms" to remove trademark from the beginning.
 
 = 1.0 =
