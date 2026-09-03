@@ -3,8 +3,8 @@ Contributors: nikunj8866
 Donate link: https://paytm.business/link/15669/LL_14630339
 Tags: gravity, form, multiple, gravity forms
 Requires at least: 5.8
-Tested up to: 6.8
-Stable tag: 1.2
+Tested up to: 7.1
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ This plugin addresses this issue, allowing multiple forms to be displayed on the
 1. That's it. You're ready to go!
 
 == Changelog ==
+
+= 1.3 =
+* TWEAK: Tested with the WP 7.1.
 
 = 1.2 =
 * TWEAK: Added Broken Image Fallback plugin promotion notice.
