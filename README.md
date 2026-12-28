@@ -42,7 +42,7 @@ In the GitHub repository, under **Settings > Secrets and variables > Actions**:
 1. Set the new version in two places:
    - `Version:` in `gf-multiple-form-instances.php`
    - `Stable tag:` in `readme.txt`
-2. Add a changelog entry to `readme.txt`. If needed, update `Tested up to` in both files.
+2. Add a changelog entry to `readme.txt`. If needed, update `Tested up to` there too.
 3. Commit and push to `main`, and wait for CI to pass.
 4. On GitHub, publish a release with a tag equal to the version, for example `1.4` (no `v`).
 

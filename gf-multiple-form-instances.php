@@ -7,7 +7,6 @@
  * Version: 1.3
  * License: GPL2
  * Requires at least: 5.8
- * Tested up to: 7.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
