@@ -17,14 +17,14 @@ require_once plugin_dir_path(__FILE__) . 'includes/class-gravity-forms-multiple-
 /**
  * The main plugin class.
  *
- * Gives every rendered copy of a form its own random ID. The random ID is used
- * in the page (HTML IDs, classes and scripts), while field names, submitted
- * values and everything the server reads keep the real form ID.
+ * The first copy of a form keeps its form ID. Every further copy gets a random ID,
+ * which is used in the page (HTML IDs, classes and scripts), while field names,
+ * submitted values and everything the server reads keep the real form ID.
  */
 class Gravity_Forms_Multiple_Form_Instances {
 
 	/**
-	 * Random IDs given out during this request, grouped by form ID.
+	 * IDs given out during this request, grouped by form ID. The first copy uses the form ID.
 	 *
 	 * @var array
 	 */
@@ -38,6 +38,8 @@ class Gravity_Forms_Multiple_Form_Instances {
 		add_filter( 'gform_get_form_confirmation_filter', array( $this, 'filter_confirmation' ), 10, 2 );
 		add_filter( 'gform_footer_init_scripts_filter', array( $this, 'filter_footer_scripts' ), 10, 2 );
 		add_filter( 'gform_ajax_submission_result', array( $this, 'filter_ajax_result' ) );
+		add_filter( 'gform_tabindex', array( $this, 'filter_tabindex' ), 5, 2 );
+		add_filter( 'gform_form_settings_fields', array( $this, 'add_form_setting' ) );
 		add_action( 'init', array( $this, 'restore_form_id' ), 0 );
 	}
 
@@ -49,12 +51,71 @@ class Gravity_Forms_Multiple_Form_Instances {
 	 * @return string
 	 */
 	public function gform_get_form_filter_multiple( $form_string, $form ) {
+		if ( ! $this->is_enabled( $form ) ) {
+			return $form_string;
+		}
+
 		$form_id   = absint( $form['id'] );
 		$random_id = $this->get_random_id( $form_id );
 
 		$this->instances[ $form_id ][] = $random_id;
 
-		return $this->replace_form_id( $form_string, $form_id, $random_id );
+		return $this->replace_form_id( $this->add_original_id_classes( $form_string, $form_id ), $form_id, $random_id );
+	}
+
+	/**
+	 * Turns off the numbered tab order, which makes the Tab key jump between forms.
+	 *
+	 * Without it, browsers follow the order of the fields on the page.
+	 *
+	 * @param int|bool $tabindex The first tab index.
+	 * @param array    $form     The form settings.
+	 * @return int|bool
+	 */
+	public function filter_tabindex( $tabindex, $form = array() ) {
+		return $this->is_enabled( $form ) ? 0 : $tabindex;
+	}
+
+	/**
+	 * Adds a switch to the form settings that turns the plugin off for one form.
+	 *
+	 * @param array $fields The form settings sections.
+	 * @return array
+	 */
+	public function add_form_setting( $fields ) {
+		$fields['mfigf'] = array(
+			'title'  => esc_html__( 'Multiple Form Instances', 'multiple-gf-form-on-single-page' ),
+			'fields' => array(
+				array(
+					'name'    => 'mfigfDisabled',
+					'type'    => 'toggle',
+					'label'   => esc_html__( 'Turn off multiple instances for this form', 'multiple-gf-form-on-single-page' ),
+					'tooltip' => esc_html__( 'Use this if the form conflicts with another add-on. The form will then only work once per page.', 'multiple-gf-form-on-single-page' ),
+				),
+			),
+		);
+
+		return $fields;
+	}
+
+	/**
+	 * Whether the plugin should handle this form.
+	 *
+	 * @param array $form The form settings.
+	 * @return bool
+	 */
+	private function is_enabled( $form ) {
+		// GP Nested Forms loads its child forms in its own requests and finds them by form ID.
+		$action  = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( $_REQUEST['action'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$enabled = empty( $form['mfigfDisabled'] ) && 0 !== strpos( $action, 'gpnf_' );
+
+		/**
+		 * Filters whether the plugin handles a form.
+		 *
+		 * @param bool  $enabled Whether to give further copies of the form their own ID.
+		 * @param array $form    The form settings.
+		 */
+		return (bool) apply_filters( 'gform_multiple_instances_enabled', $enabled, $form );
 	}
 
 	/**
@@ -172,8 +233,8 @@ class Gravity_Forms_Multiple_Form_Instances {
 	/**
 	 * Returns the ID for the copy being rendered.
 	 *
-	 * A submitted form keeps its ID. On a full page load only one copy can keep it,
-	 * so the others get a new one.
+	 * The first copy on a page keeps the form ID, so custom CSS and other add-ons
+	 * keep working. A submitted copy keeps the ID it had.
 	 *
 	 * @param int $form_id The form ID.
 	 * @return int
@@ -181,13 +242,41 @@ class Gravity_Forms_Multiple_Form_Instances {
 	private function get_random_id( $form_id ) {
 		$submitted_id = $this->get_submitted_id( $form_id );
 		$used         = isset( $this->instances[ $form_id ] ) ? $this->instances[ $form_id ] : array();
-		$is_ajax      = isset( $_POST['gform_ajax'] ) || wp_doing_ajax(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-		if ( $submitted_id && ( $is_ajax || ! in_array( $submitted_id, $used, true ) ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		$is_submitted = isset( $_POST['gform_submit'] ) && absint( $_POST['gform_submit'] ) === $form_id;
+		$is_ajax      = isset( $_POST['gform_ajax'] ) || wp_doing_ajax();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		// The response replaces the copy that was submitted.
+		if ( $is_submitted && $is_ajax ) {
+			return $submitted_id ? $submitted_id : $form_id;
+		}
+
+		// A form loaded into the page later, such as in a popup, may already be on that page.
+		if ( ! $is_ajax && ! in_array( $form_id, $used, true ) ) {
+			return $form_id;
+		}
+
+		if ( $submitted_id && ! in_array( $submitted_id, $used, true ) ) {
 			return $submitted_id;
 		}
 
 		return wp_rand( 100000, 999999999 );
+	}
+
+	/**
+	 * Adds classes with the original IDs, so CSS can target every copy of a form or field.
+	 *
+	 * @param string $html    The form HTML.
+	 * @param int    $form_id The form ID.
+	 * @return string
+	 */
+	private function add_original_id_classes( $html, $form_id ) {
+		$html   = str_replace( ' gform_wrapper ', ' gform_wrapper gform_wrapper_original_id_' . $form_id . ' ', $html );
+		$result = preg_replace( '~(<[a-z]+\s+id=(["\'])field_(' . $form_id . '_\d+)\2[^>]*?\sclass=["\'])~i', '$1field_original_id_$3 ', $html );
+
+		return null === $result ? $html : $result;
 	}
 
 	/**
@@ -199,12 +288,15 @@ class Gravity_Forms_Multiple_Form_Instances {
 	 * @return string
 	 */
 	private function replace_form_id( $html, $form_id, $random_id ) {
+		if ( $random_id === $form_id ) {
+			return $html;
+		}
+
 		$random_field = "<input type='hidden' name='gform_random_id' value='" . $random_id . "' />";
 		$values_field = "<input type='hidden' name='gform_field_values'";
 
 		$strings = array(
-			' gform_wrapper ' => ' gform_wrapper gform_wrapper_original_id_' . $form_id . ' ',
-			$values_field     => $random_field . $values_field,
+			$values_field => $random_field . $values_field,
 		);
 
 		/**

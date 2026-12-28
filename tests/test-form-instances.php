@@ -13,6 +13,9 @@ class Test_Form_Instances extends TestCase {
 		$_POST    = array();
 		$_REQUEST = array();
 
+		$GLOBALS['mfigf_test_ajax'] = false;
+		unset( $GLOBALS['mfigf_test_filters']['gform_multiple_instances_enabled'] );
+
 		$instances = new ReflectionProperty( Gravity_Forms_Multiple_Form_Instances::class, 'instances' );
 		if ( PHP_VERSION_ID < 80100 ) {
 			$instances->setAccessible( true );
@@ -21,7 +24,11 @@ class Test_Form_Instances extends TestCase {
 		unset( $GLOBALS['mfigf_test_filters']['gform_multiple_instances_strings'] );
 	}
 
+	/**
+	 * Renders a second or later copy, which gets a random ID.
+	 */
 	private function render() {
+		apply_filters( 'gform_get_form_filter', '', array( 'id' => 5 ) );
 		return apply_filters( 'gform_get_form_filter', self::HTML, array( 'id' => 5 ) );
 	}
 
@@ -81,6 +88,7 @@ class Test_Form_Instances extends TestCase {
 	 */
 	private function replace( $html ) {
 		$_POST['gform_random_id'] = '4242';
+		apply_filters( 'gform_get_form_filter', '', array( 'id' => 5 ) );
 		return apply_filters( 'gform_get_form_filter', $html, array( 'id' => 5 ) );
 	}
 
@@ -93,7 +101,7 @@ class Test_Form_Instances extends TestCase {
 
 	public function data_replaced() {
 		return array(
-			array( '<div id="field_5_1" class="gfield">', 'id="field_4242_1"' ),
+			array( '<div id="field_5_1" class="gfield">', 'id="field_4242_1" class="field_original_id_5_1 gfield"' ),
 			array( "<form id='x' data-formid='5'>", "data-formid='4242'" ),
 			array( "<input data-js='gform_submission_method_5' />", "data-js='gform_submission_method_4242'" ),
 			array( "<input id='gform_source_page_number_5' />", "id='gform_source_page_number_4242'" ),
@@ -141,7 +149,8 @@ class Test_Form_Instances extends TestCase {
 		foreach ( $ids as $id ) {
 			$this->assertStringContainsString( "gf_apply_rules($id, ", $scripts );
 		}
-		$this->assertSame( 2, substr_count( $scripts, '<script>' ) );
+		// The first copy keeps the form ID. Each render() adds one more copy that isn't checked here.
+		$this->assertStringContainsString( 'gf_apply_rules(5, ', $scripts );
 	}
 
 	public function test_confirmation_uses_submitted_id() {
@@ -153,6 +162,41 @@ class Test_Form_Instances extends TestCase {
 
 		$this->assertSame( "<div id='gform_confirmation_wrapper_4242'>Thanks</div>", apply_filters( 'gform_get_form_confirmation_filter', $html, array( 'id' => 5 ) ) );
 		$this->assertSame( $html, apply_filters( 'gform_get_form_confirmation_filter', $html, array( 'id' => 6 ) ) );
+	}
+
+	public function test_first_copy_keeps_the_form_id() {
+		$html = apply_filters( 'gform_get_form_filter', self::HTML, array( 'id' => 5 ) );
+		$this->assertSame( str_replace( ' gform_wrapper ', ' gform_wrapper gform_wrapper_original_id_5 ', self::HTML ), $html );
+	}
+
+	public function test_ajax_submission_of_the_first_copy_keeps_the_form_id() {
+		$GLOBALS['mfigf_test_ajax'] = true;
+		$_POST                      = array( 'gform_submit' => '5' );
+		$this->assertStringContainsString( "id='gform_5'", apply_filters( 'gform_get_form_filter', self::HTML, array( 'id' => 5 ) ) );
+	}
+
+	public function test_form_loaded_by_ajax_gets_a_random_id() {
+		$GLOBALS['mfigf_test_ajax'] = true;
+		$this->assertStringNotContainsString( "id='gform_5'", apply_filters( 'gform_get_form_filter', self::HTML, array( 'id' => 5 ) ) );
+	}
+
+	public function test_can_be_turned_off() {
+		$form = array(
+			'id'            => 5,
+			'mfigfDisabled' => '1',
+		);
+		apply_filters( 'gform_get_form_filter', self::HTML, $form );
+		$this->assertSame( self::HTML, apply_filters( 'gform_get_form_filter', self::HTML, $form ) );
+		$this->assertSame( 3, apply_filters( 'gform_tabindex', 3, $form ) );
+
+		add_filter( 'gform_multiple_instances_enabled', function () {
+			return false;
+		} );
+		$this->assertSame( self::HTML, apply_filters( 'gform_get_form_filter', self::HTML, array( 'id' => 5 ) ) );
+	}
+
+	public function test_removes_numbered_tab_order() {
+		$this->assertSame( 0, apply_filters( 'gform_tabindex', 1, array( 'id' => 5 ) ) );
 	}
 
 	public function test_only_one_copy_keeps_the_submitted_id_on_a_full_page_load() {

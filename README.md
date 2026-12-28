@@ -8,7 +8,7 @@ User documentation and FAQ are in [readme.txt](readme.txt).
 
 ## How it works
 
-The plugin gives each copy of a form a random ID and uses it in place of the form ID in HTML IDs, classes and scripts. Field names, submitted values and visible text are never changed, so the server still sees the real form.
+The first copy of a form keeps its form ID, so a page with one copy works as it does without the plugin. Each further copy gets a random ID, used in place of the form ID in HTML IDs, classes and scripts. Field names, submitted values and visible text are never changed, so the server still sees the real form.
 
 | Hook | What the plugin does |
 |---|---|
@@ -16,9 +16,11 @@ The plugin gives each copy of a form a random ID and uses it in place of the for
 | `gform_get_form_confirmation_filter` | Rewrites the confirmation to match the form it replaces |
 | `gform_footer_init_scripts_filter` | Repeats the footer scripts for every copy |
 | `gform_ajax_submission_result` | Rewrites pages loaded by the `ajax` submission method |
+| `gform_tabindex` | Turns off the numbered tab order, which made Tab jump between forms |
+| `gform_form_settings_fields` | Adds the switch that turns the plugin off for one form |
 | `init` | Restores the real form ID for uploads and `ajax` submissions |
 
-Use the `gform_multiple_instances_strings` filter to replace more strings. The original form ID stays available in the `gform_wrapper_original_id_{id}` class.
+Use the `gform_multiple_instances_strings` filter to replace more strings. Use `gform_multiple_instances_enabled` to turn the plugin off by code. Every copy has the classes `gform_wrapper_original_id_{form}` and `field_original_id_{form}_{field}` for styling.
 
 ## Development
 

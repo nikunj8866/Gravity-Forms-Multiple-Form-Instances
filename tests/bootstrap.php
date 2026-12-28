@@ -36,7 +36,15 @@ function wp_rand( $min = 0, $max = 0 ) {
 }
 
 function wp_doing_ajax() {
-	return false;
+	return ! empty( $GLOBALS['mfigf_test_ajax'] );
+}
+
+function sanitize_key( $key ) {
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) );
+}
+
+function esc_html__( $text ) {
+	return $text;
 }
 
 require_once __DIR__ . '/../vendor/autoload.php';

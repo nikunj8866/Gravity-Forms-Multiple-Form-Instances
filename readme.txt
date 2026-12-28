@@ -33,7 +33,11 @@ This plugin addresses this issue, allowing multiple forms to be displayed on the
 * FIX: The Previous button works in multi-page forms.
 * FIX: Totals, calculations, date pickers and multi-file uploads work in every copy of a form.
 * FIX: The gform_multiple_instances_strings filter now receives $form_id and $random_id, as documented.
-* TWEAK: Field HTML IDs such as #field_1_2 now use the random ID. If your CSS targets them, use field CSS classes or .gform_wrapper_original_id_1 instead.
+* FIX: The Tab key no longer jumps between forms.
+* FIX: Uploaded files can be removed after a validation error in every copy.
+* NEW: The first copy of a form keeps its original IDs, so custom CSS and other add-ons keep working. Only further copies get new IDs.
+* NEW: Classes with the original IDs, such as .field_original_id_1_2, to style a field in every copy.
+* NEW: A form setting to turn the plugin off for one form, and the gform_multiple_instances_enabled filter.
 * TWEAK: Tested with WP 7.2.
 
 = 1.3 =
@@ -62,7 +66,17 @@ Simply install and activate it, and it will do its magic with your Gravity Forms
 
 In order for the magic to work, various occurences of the form ID are replaced with a random ID when rendering the form. This allows for multiple instances of the same form to be submitted without having the issue of submitting form B when submitting form A.
 
+The first copy of a form on a page keeps its original ID. Only further copies get a random ID.
+
 If a form has already been submitted, the submitted random ID will be preserved and used for the next submissions as well, otherwise a new unique ID is generated.
+
+= How do I style a field in every copy of a form? =
+
+Use the class with the original IDs instead of the HTML ID. For field 2 in form 1, use .field_original_id_1_2 instead of #field_1_2. For the whole form, use .gform_wrapper_original_id_1.
+
+= Can I turn the plugin off for one form? =
+
+Yes. Open the form's settings in Gravity Forms and switch on "Turn off multiple instances for this form". Developers can use the gform_multiple_instances_enabled filter, which receives $enabled (bool) and $form (array).
 
 = Customization (actions & filters) =
 
