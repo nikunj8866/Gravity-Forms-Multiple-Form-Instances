@@ -8,7 +8,17 @@ User documentation and FAQ are in [readme.txt](readme.txt).
 
 ## How it works
 
-The plugin hooks `gform_get_form_filter` and replaces the form ID in the form's HTML IDs and scripts with a random ID, so each copy is unique. A hidden `gform_random_id` field keeps that ID across submissions. Use the `gform_multiple_instances_strings` filter to change the list of replacements.
+The plugin gives each copy of a form a random ID and uses it in place of the form ID in HTML IDs, classes and scripts. Field names, submitted values and visible text are never changed, so the server still sees the real form.
+
+| Hook | What the plugin does |
+|---|---|
+| `gform_get_form_filter` | Rewrites the form markup and adds a hidden `gform_random_id` field that keeps the ID across submissions |
+| `gform_get_form_confirmation_filter` | Rewrites the confirmation to match the form it replaces |
+| `gform_footer_init_scripts_filter` | Repeats the footer scripts for every copy |
+| `gform_ajax_submission_result` | Rewrites pages loaded by the `ajax` submission method |
+| `init` | Restores the real form ID for uploads and `ajax` submissions |
+
+Use the `gform_multiple_instances_strings` filter to replace more strings. The original form ID stays available in the `gform_wrapper_original_id_{id}` class.
 
 ## Development
 

@@ -3,8 +3,8 @@ Contributors: nikunj8866
 Donate link: https://paytm.business/link/15669/LL_14630339
 Tags: gravity, form, multiple, gravity forms
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 1.3
+Tested up to: 7.2
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,16 @@ This plugin addresses this issue, allowing multiple forms to be displayed on the
 1. That's it. You're ready to go!
 
 == Changelog ==
+
+= 1.4 =
+* FIX: Works with current Gravity Forms versions again (tested with 2.10, 3.1 and 3.2).
+* FIX: Forms with conditional logic no longer stay hidden.
+* FIX: Forms can be submitted again after a validation error, and every copy on the page can be submitted.
+* FIX: The Previous button works in multi-page forms.
+* FIX: Totals, calculations, date pickers and multi-file uploads work in every copy of a form.
+* FIX: The gform_multiple_instances_strings filter now receives $form_id and $random_id, as documented.
+* TWEAK: Field HTML IDs such as #field_1_2 now use the random ID. If your CSS targets them, use field CSS classes or .gform_wrapper_original_id_1 instead.
+* TWEAK: Tested with WP 7.2.
 
 = 1.3 =
 * TWEAK: Tested with the WP 7.1.
@@ -67,6 +77,6 @@ $form_id (int). The original form id.
 
 $random_id (int). The new, randomly generated form id.
 
-This filter allows you to modify the default strings that will be replaced. The keys are the original strings, and the corresponding values are the strings that keys will be replaced with.
+This filter allows you to add strings that will be replaced. The form ID itself is replaced automatically. The keys are the original strings, and the corresponding values are the strings that keys will be replaced with.
 
 

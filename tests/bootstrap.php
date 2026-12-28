@@ -31,8 +31,12 @@ function absint( $value ) {
 	return abs( (int) $value );
 }
 
-function wp_rand() {
-	return random_int( 100000, 999999999 );
+function wp_rand( $min = 0, $max = 0 ) {
+	return random_int( $min, $max );
+}
+
+function wp_doing_ajax() {
+	return false;
 }
 
 require_once __DIR__ . '/../vendor/autoload.php';
