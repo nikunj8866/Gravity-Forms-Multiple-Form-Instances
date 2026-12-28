@@ -37,7 +37,7 @@ composer package     # build build/multiple-gf-form-on-single-page.zip (uses .di
 |---|---|
 | `gf-multiple-form-instances.php` | Plugin header and the form ID replacement |
 | `includes/`, `css/`, `js/` | Dismissible admin notice for Broken Image Fallback |
-| `.wordpress-org/` | WordPress.org icons and banner (SVN `assets/`) |
+| `.wordpress-org/` | WordPress.org icons, banner and screenshots (SVN `assets/`) |
 | `tests/` | PHPUnit tests |
 
 Only the files not listed in `.distignore` ship in the plugin zip.

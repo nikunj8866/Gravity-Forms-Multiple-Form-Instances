@@ -7,6 +7,7 @@
  * Version: 1.4
  * License: GPL2
  * Requires at least: 5.8
+ * Requires PHP: 7.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
