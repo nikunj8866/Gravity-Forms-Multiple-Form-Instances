@@ -4,6 +4,10 @@
  * This will display a dismissible admin notice promoting your Broken Image Fallback plugin
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class Gravity_Forms_Multiple_Form_Instances_Ads {
 
 	private $notice_key  = 'mfigf_broken_image_fallback_notice';
@@ -122,7 +126,7 @@ class Gravity_Forms_Multiple_Form_Instances_Ads {
 	 */
 	public function dismiss_notice() {
 		// Verify nonce for security
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'mfigf_dismiss_nonce' ) ) {
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'mfigf_dismiss_nonce' ) ) {
 			wp_die( 'Security check failed' );
 		}
 
@@ -195,7 +199,7 @@ new Gravity_Forms_Multiple_Form_Instances_Ads();
 function mfigf_add_other_plugins_section() {
 	?>
 	<div class="postbox mfigf-other-plugins-section">
-		<h3 class="hndle"><span><?php _e( 'Our Other WordPress Plugins', 'your-text-domain' ); ?></span></h3>
+		<h3 class="hndle"><span><?php esc_html_e( 'Our Other WordPress Plugins', 'multiple-gf-form-on-single-page' ); ?></span></h3>
 		<div class="inside">
 			<div class="mfigf-plugin-item">
 				<div class="plugin-icon">

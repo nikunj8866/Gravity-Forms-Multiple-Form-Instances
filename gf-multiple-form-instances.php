@@ -10,6 +10,10 @@
  * Tested up to: 7.1
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once plugin_dir_path(__FILE__) . 'includes/class-gravity-forms-multiple-form-instances-ads.php';
 /**
  * The main plugin class.
