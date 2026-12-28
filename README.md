@@ -1,43 +1,57 @@
-# Gravity-Forms-Multiple-Form-Instances
-Allows multiple instances of the same form to be run on a single page when using AJAX.
+# Multiple Form Instances Add-on for Gravity Forms
 
-== Description ==
+[![CI](https://github.com/nikunj8866/Gravity-Forms-Multiple-Form-Instances/actions/workflows/ci.yml/badge.svg)](https://github.com/nikunj8866/Gravity-Forms-Multiple-Form-Instances/actions/workflows/ci.yml)
 
-Gravity Forms: Multiple Form Instances is used in conjunction with the awesome Gravity Forms plugin.
+Run the same Gravity Forms form more than once on a page, with AJAX, without conflicts. Published on [WordPress.org](https://wordpress.org/plugins/multiple-gf-form-on-single-page/).
 
-Usually, when you use multiple Gravity Forms with AJAX enabled on the same page, this causes issues with multiple form submission & error display, infinite loading and other issues.
+User documentation and FAQ are in [readme.txt](readme.txt).
 
-This plugin addresses this issue, allowing multiple forms to be displayed on the same page without any issues.
+## How it works
 
-== Installation ==
+The plugin hooks `gform_get_form_filter` and replaces the form ID in the form's HTML IDs and scripts with a random ID, so each copy is unique. A hidden `gform_random_id` field keeps that ID across submissions. Use the `gform_multiple_instances_strings` filter to change the list of replacements.
 
-1. Install Gravity Forms: Multiple Form Instances either via the WordPress.org plugin directory, or by uploading the files to your server.
-1. Activate the plugin.
-1. That's it. You're ready to go!
+## Development
 
-= Installation & Configuration =
+```bash
+composer install
+composer lint        # security and PHP compatibility checks
+composer test        # PHPUnit
+composer package     # build build/multiple-gf-form-on-single-page.zip (uses .distignore)
+```
 
-This plugin does not need any customization.
+## Project layout
 
-Simply install and activate it, and it will do its magic with your Gravity Forms.
+| Path | Purpose |
+|---|---|
+| `gf-multiple-form-instances.php` | Plugin header and the form ID replacement |
+| `includes/`, `css/`, `js/` | Dismissible admin notice for Broken Image Fallback |
+| `.wordpress-org/` | WordPress.org icons and banner (SVN `assets/`) |
+| `tests/` | PHPUnit tests |
 
-= How It Works =
+Only the files not listed in `.distignore` ship in the plugin zip.
 
-In order for the magic to work, various occurences of the form ID are replaced with a random ID when rendering the form. This allows for multiple instances of the same form to be submitted without having the issue of submitting form B when submitting form A.
+## One-time setup
 
-If a form has already been submitted, the submitted random ID will be preserved and used for the next submissions as well, otherwise a new unique ID is generated.
+In the GitHub repository, under **Settings > Secrets and variables > Actions**:
 
-= Customization (actions & filters) =
+1. Add the secrets `SVN_USERNAME` and `SVN_PASSWORD` (your WordPress.org SVN login).
+2. Add the variable `WPORG_DEPLOY_ENABLED` with the value `true`. This turns on automatic readme and image updates.
 
-The plugin uses the default gform_get_form_filter Gravity Forms filter for performing the replacement.
+## Releasing
 
-Additionally, the plugin offers the following actions & filters:
+1. Set the new version in two places:
+   - `Version:` in `gf-multiple-form-instances.php`
+   - `Stable tag:` in `readme.txt`
+2. Add a changelog entry to `readme.txt`. If needed, update `Tested up to` in both files.
+3. Commit and push to `main`, and wait for CI to pass.
+4. On GitHub, publish a release with a tag equal to the version, for example `1.4` (no `v`).
 
-gform_multiple_instances_strings
-$strings (array). An array of find => replace pairs. Occurences of "key" will be replaced with the corresponding "value".
+Publishing the release runs `.github/workflows/deploy.yml`, which checks that the versions match, deploys to WordPress.org SVN and attaches the zip to the release.
 
-$form_id (int). The original form id.
+To change only the readme or images, push the change to `main`. `.github/workflows/wporg-assets.yml` updates the listing without a release.
 
-$random_id (int). The new, randomly generated form id.
+Versions 1.0 to 1.3 were imported from WordPress.org. Don't publish GitHub releases for them.
 
-This filter allows you to modify the default strings that will be replaced. The keys are the original strings, and the corresponding values are the strings that keys will be replaced with.
+## License
+
+GPL-2.0-or-later. Gravity Forms is a trademark of Rocketgenius, Inc. This plugin is not affiliated with or endorsed by them.
