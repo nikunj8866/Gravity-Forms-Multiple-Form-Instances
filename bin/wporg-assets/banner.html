@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1544px; height: 500px; overflow: hidden; }
+  body {
+    font-family: Ubuntu, "Liberation Sans", sans-serif;
+    background: linear-gradient(135deg, #0F8B8D 0%, #073B4C 70%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 84px;
+  }
+  .left { flex: 0 0 720px; display: flex; flex-direction: column; gap: 30px; }
+  .brand { display: flex; align-items: center; gap: 30px; }
+  .brand img { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; }
+  h1 small { display: block; font-size: 32px; font-weight: 400; opacity: .88; letter-spacing: 0; margin-top: 10px; }
+  .tagline { font-size: 32px; line-height: 1.35; max-width: 660px; }
+  .right { display: flex; gap: 28px; }
+  .card { width: 290px; height: 372px; background: #fff; color: #1d2327; border-radius: 18px; padding: 28px 26px; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+  .title { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .label { font-size: 20px; color: #50575e; margin-bottom: 8px; }
+  .input { height: 54px; border: 3px solid #9DB4B9; border-radius: 10px; padding: 0 14px; font-size: 24px; display: flex; align-items: center; margin-bottom: 18px; }
+  .button { display: inline-block; background: #F59E0B; color: #1d2327; font-size: 24px; font-weight: 700; border-radius: 10px; padding: 11px 26px; }
+  .done { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; }
+  .check { width: 104px; height: 104px; border-radius: 50%; background: #16A34A; display: flex; align-items: center; justify-content: center; }
+  .done .title { margin: 0; }
+  .done .label { font-size: 22px; margin: 0; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <img src="icon.svg" alt="">
+      <h1>Multiple Form Instances<small>Add-on for Gravity Forms</small></h1>
+    </div>
+    <p class="tagline">Use the same form more than once on a page. Every copy works on its own.</p>
+  </div>
+  <div class="right">
+    <div class="card done">
+      <div class="check"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M12 31 L25 44 L49 17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="title">Thank you!</div>
+      <div class="label">Your message was sent.</div>
+    </div>
+    <div class="card">
+      <div class="title">Contact us</div>
+      <div class="label">Name</div>
+      <div class="input">Sam</div>
+      <div class="label">Email</div>
+      <div class="input"></div>
+      <div class="button">Send</div>
+    </div>
+  </div>
+</body>
+</html>
